@@ -1,6 +1,6 @@
 use egui::{
     emath::{Align, Align2},
-    epaint::{Color32, Pos2, CornerRadius},
+    epaint::{Color32, CornerRadius, Pos2},
     Area, Button, Context, Id, Layout, Response, RichText, Sense, Ui, WidgetText, Window,
 };
 
@@ -489,8 +489,11 @@ impl Modal {
                             self.close();
                         }
                     }
-                    ui.painter()
-                        .rect_filled(screen_rect, CornerRadius::ZERO, self.style.overlay_color);
+                    ui.painter().rect_filled(
+                        screen_rect,
+                        CornerRadius::ZERO,
+                        self.style.overlay_color,
+                    );
                 });
 
             ctx_clone.move_to_top(area_resp.response.layer_id);
